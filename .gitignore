@@ -1,0 +1,21 @@
+# ログファイル
+*.log
+supervisord.pid
+supervisor.sock
+
+# Python関連
+__pycache__/
+*.py[cod]
+*$py.class
+
+# OS関連
+.DS_Store
+Thumbs.db
+
+# IDE関連
+.vscode/
+.idea/
+
+# 一時ファイル
+*.tmp
+*.temp
