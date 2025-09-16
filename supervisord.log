@@ -1,0 +1,6 @@
+2025-09-16 00:31:22,860 INFO RPC interface 'supervisor' initialized
+2025-09-16 00:31:22,860 CRIT Server 'unix_http_server' running without any HTTP authentication checking
+2025-09-16 00:31:22,862 INFO daemonizing the supervisord process
+2025-09-16 00:31:22,862 INFO supervisord started with pid 1316
+2025-09-16 00:31:23,866 INFO spawned: 'webserver' with pid 1318
+2025-09-16 00:31:24,950 INFO success: webserver entered RUNNING state, process has stayed up for > than 1 seconds (startsecs)

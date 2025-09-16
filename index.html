@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>シード・プランニング AI利用実態アンケート分析結果</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chartjs-adapter-date-fns/dist/chartjs-adapter-date-fns.bundle.min.js"></script>
+</head>
+<body>
+    <!-- ヘッダー -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <h1 class="header-title">
+                    <i class="fas fa-robot"></i>
+                    AI利用実態アンケート分析結果
+                </h1>
+                <p class="header-subtitle">シード・プランニング調査レポート</p>
+            </div>
+        </div>
+    </header>
+
+    <!-- ナビゲーション -->
+    <nav class="navigation">
+        <div class="container">
+            <ul class="nav-list">
+                <li><a href="#summary" class="nav-link"><i class="fas fa-chart-pie"></i> 概要</a></li>
+                <li><a href="#usage-stats" class="nav-link"><i class="fas fa-users"></i> 利用実態</a></li>
+                <li><a href="#satisfaction" class="nav-link"><i class="fas fa-heart"></i> 満足度</a></li>
+                <li><a href="#tools" class="nav-link"><i class="fas fa-tools"></i> ツール・機能</a></li>
+                <li><a href="#current-usage" class="nav-link"><i class="fas fa-tasks"></i> 現在の用途</a></li>
+                <li><a href="#future-plans" class="nav-link"><i class="fas fa-rocket"></i> 今後の展望</a></li>
+                <li><a href="#challenges" class="nav-link"><i class="fas fa-exclamation-triangle"></i> 課題</a></li>
+                <li><a href="#roadmap" class="nav-link"><i class="fas fa-road"></i> ロードマップ</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- メインコンテンツ -->
+    <main class="main">
+        <!-- 概要セクション -->
+        <section id="summary" class="section">
+            <div class="container">
+                <h2 class="section-title">
+                    <i class="fas fa-chart-pie"></i>
+                    現状の概要（ピクチャー）
+                </h2>
+                <div class="key-metrics">
+                    <div class="metric-card">
+                        <div class="metric-icon">
+                            <i class="fas fa-percentage"></i>
+                        </div>
+                        <div class="metric-content">
+                            <h3 class="metric-value">95%</h3>
+                            <p class="metric-label">AI利用率</p>
+                            <p class="metric-detail">63名中60名が利用</p>
+                        </div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-icon">
+                            <i class="fas fa-calendar-day"></i>
+                        </div>
+                        <div class="metric-content">
+                            <h3 class="metric-value">61.9%</h3>
+                            <p class="metric-label">毎日利用</p>
+                            <p class="metric-detail">ほぼ毎日使用</p>
+                        </div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-icon">
+                            <i class="fas fa-heart"></i>
+                        </div>
+                        <div class="metric-content">
+                            <h3 class="metric-value">74.6%</h3>
+                            <p class="metric-label">満足度</p>
+                            <p class="metric-detail">非常に満足+満足</p>
+                        </div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-icon">
+                            <i class="fas fa-trophy"></i>
+                        </div>
+                        <div class="metric-content">
+                            <h3 class="metric-value">87.2%</h3>
+                            <p class="metric-label">毎日利用者満足率</p>
+                            <p class="metric-detail">vs 非毎日54.2%</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="insight-box">
+                    <h3><i class="fas fa-lightbulb"></i> 重要なインサイト</h3>
+                    <p><strong>「使うほど満足」の正の循環が成立</strong> - 毎日利用者の満足率が圧倒的に高く、上級機能を使うほど満足度が向上する傾向が明確に表れています。</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 利用実態セクション -->
+        <section id="usage-stats" class="section">
+            <div class="container">
+                <h2 class="section-title">
+                    <i class="fas fa-users"></i>
+                    利用実態の全体像
+                </h2>
+                <div class="stats-grid">
+                    <div class="stats-card">
+                        <h3><i class="fas fa-chart-bar"></i> 利用頻度分布</h3>
+                        <div class="chart-container">
+                            <canvas id="usageFrequencyChart"></canvas>
+                        </div>
+                    </div>
+                    <div class="stats-card">
+                        <h3><i class="fas fa-tools"></i> 人気ツール</h3>
+                        <div class="chart-container">
+                            <canvas id="popularToolsChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 満足度セクション -->
+        <section id="satisfaction" class="section">
+            <div class="container">
+                <h2 class="section-title">
+                    <i class="fas fa-heart"></i>
+                    満足度分析
+                </h2>
+                <div class="satisfaction-grid">
+                    <div class="satisfaction-card">
+                        <h3>利用頻度別満足度</h3>
+                        <div class="chart-container">
+                            <canvas id="satisfactionByFrequencyChart"></canvas>
+                        </div>
+                    </div>
+                    <div class="satisfaction-insights">
+                        <h3><i class="fas fa-star"></i> 満足度の特徴</h3>
+                        <ul class="insight-list">
+                            <li><strong>毎日利用者：</strong> 87.2%が満足</li>
+                            <li><strong>非毎日利用者：</strong> 54.2%が満足</li>
+                            <li><strong>カスタムGPT利用者：</strong> 100%が満足（n=18）</li>
+                            <li><strong>画像生成利用者：</strong> 86.7%が満足</li>
+                            <li><strong>Deep Research利用者：</strong> 80.0%が満足</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ツール・機能セクション -->
+        <section id="tools" class="section">
+            <div class="container">
+                <h2 class="section-title">
+                    <i class="fas fa-tools"></i>
+                    利用ツール・機能分析
+                </h2>
+                <div class="tools-grid">
+                    <div class="tools-card">
+                        <h3>メインツール利用率</h3>
+                        <div class="tool-list">
+                            <div class="tool-item">
+                                <span class="tool-name">ChatGPT有料版</span>
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: 65.1%"></div>
+                                </div>
+                                <span class="tool-percentage">65.1%</span>
+                            </div>
+                            <div class="tool-item">
+                                <span class="tool-name">Gemini</span>
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: 41.3%"></div>
+                                </div>
+                                <span class="tool-percentage">41.3%</span>
+                            </div>
+                            <div class="tool-item">
+                                <span class="tool-name">ChatGPT無料版</span>
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: 19.0%"></div>
+                                </div>
+                                <span class="tool-percentage">19.0%</span>
+                            </div>
+                            <div class="tool-item">
+                                <span class="tool-name">Copilot</span>
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: 17.5%"></div>
+                                </div>
+                                <span class="tool-percentage">17.5%</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="tools-card">
+                        <h3>機能別利用率</h3>
+                        <div class="chart-container">
+                            <canvas id="featuresChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 現在の用途セクション -->
+        <section id="current-usage" class="section">
+            <div class="container">
+                <h2 class="section-title">
+                    <i class="fas fa-tasks"></i>
+                    現在の主な用途
+                </h2>
+                <div class="usage-grid">
+                    <div class="usage-card">
+                        <h3>用途別利用率（複数回答）</h3>
+                        <div class="chart-container">
+                            <canvas id="currentUsageChart"></canvas>
+                        </div>
+                    </div>
+                    <div class="usage-highlights">
+                        <h3><i class="fas fa-star"></i> 利用トレンド</h3>
+                        <div class="trend-item">
+                            <i class="fas fa-search"></i>
+                            <div>
+                                <strong>調査・情報収集</strong>
+                                <p>82.5%が活用。最も人気の用途</p>
+                            </div>
+                        </div>
+                        <div class="trend-item">
+                            <i class="fas fa-envelope"></i>
+                            <div>
+                                <strong>メール作成</strong>
+                                <p>52.4%が活用。日常業務での実用性が高い</p>
+                            </div>
+                        </div>
+                        <div class="trend-item">
+                            <i class="fas fa-brain"></i>
+                            <div>
+                                <strong>ブレインストーミング</strong>
+                                <p>47.6%が活用。創造的作業にも浸透</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 今後の展望セクション -->
+        <section id="future-plans" class="section">
+            <div class="container">
+                <h2 class="section-title">
+                    <i class="fas fa-rocket"></i>
+                    今後やりたいこと
+                </h2>
+                <div class="future-grid">
+                    <div class="future-card">
+                        <h3>将来の活用希望（複数回答）</h3>
+                        <div class="chart-container">
+                            <canvas id="futurePlansChart"></canvas>
+                        </div>
+                    </div>
+                    <div class="future-insights">
+                        <h3><i class="fas fa-lightbulb"></i> 将来への期待</h3>
+                        <div class="expectation-item">
+                            <div class="expectation-icon">
+                                <i class="fas fa-cogs"></i>
+                            </div>
+                            <div class="expectation-content">
+                                <h4>日常業務の自動化</h4>
+                                <p class="expectation-percentage">50.8%</p>
+                                <p>最も期待が高い分野</p>
+                            </div>
+                        </div>
+                        <div class="expectation-item">
+                            <div class="expectation-icon">
+                                <i class="fas fa-file-alt"></i>
+                            </div>
+                            <div class="expectation-content">
+                                <h4>報告書作成</h4>
+                                <p class="expectation-percentage">46.0%</p>
+                                <p>文書作成の効率化への期待</p>
+                            </div>
+                        </div>
+                        <div class="expectation-item">
+                            <div class="expectation-icon">
+                                <i class="fas fa-code"></i>
+                            </div>
+                            <div class="expectation-content">
+                                <h4>プログラミング</h4>
+                                <p class="expectation-percentage">毎日利用層で30.8%</p>
+                                <p>技術的活用への意欲</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 課題セクション -->
+        <section id="challenges" class="section">
+            <div class="container">
+                <h2 class="section-title">
+                    <i class="fas fa-exclamation-triangle"></i>
+                    現在の課題・困りごと
+                </h2>
+                <div class="challenges-grid">
+                    <div class="challenges-card">
+                        <h3>主な課題（複数回答）</h3>
+                        <div class="chart-container">
+                            <canvas id="challengesChart"></canvas>
+                        </div>
+                    </div>
+                    <div class="challenges-solutions">
+                        <h3><i class="fas fa-lightbulb"></i> 対策のポイント</h3>
+                        <div class="solution-item security">
+                            <div class="solution-header">
+                                <i class="fas fa-shield-alt"></i>
+                                <h4>セキュリティ・著作権不安</h4>
+                                <span class="percentage">38.1%</span>
+                            </div>
+                            <p>データ分類基準の明確化とツール別利用ガイドライン策定が必要</p>
+                        </div>
+                        <div class="solution-item data">
+                            <div class="solution-header">
+                                <i class="fas fa-database"></i>
+                                <h4>業務データ投入範囲の不安</h4>
+                                <span class="percentage">36.5%</span>
+                            </div>
+                            <p>Green/Yellow/Red分類による明確な投入可否基準の設定</p>
+                        </div>
+                        <div class="solution-item integration">
+                            <div class="solution-header">
+                                <i class="fas fa-link"></i>
+                                <h4>Office連携の困難</h4>
+                                <span class="percentage">30.2%</span>
+                            </div>
+                            <p>接続テンプレートの提供とCopilotハンズオンの実施</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="support-needs">
+                    <h3><i class="fas fa-hands-helping"></i> サポート要望</h3>
+                    <div class="support-grid">
+                        <div class="support-item">
+                            <i class="fas fa-share-alt"></i>
+                            <div>
+                                <strong>活用事例共有</strong>
+                                <span>68.3%</span>
+                            </div>
+                        </div>
+                        <div class="support-item">
+                            <i class="fas fa-cogs"></i>
+                            <div>
+                                <strong>高度機能の使い方</strong>
+                                <span>61.9%</span>
+                            </div>
+                        </div>
+                        <div class="support-item">
+                            <i class="fas fa-comment-dots"></i>
+                            <div>
+                                <strong>具体的なプロンプト</strong>
+                                <span>49.2%</span>
+                            </div>
+                        </div>
+                        <div class="support-item">
+                            <i class="fas fa-graduation-cap"></i>
+                            <div>
+                                <strong>勉強会開催</strong>
+                                <span>34.9%</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ロードマップセクション -->
+        <section id="roadmap" class="section">
+            <div class="container">
+                <h2 class="section-title">
+                    <i class="fas fa-road"></i>
+                    推進ロードマップ（90日プラン）
+                </h2>
+                <div class="roadmap-timeline">
+                    <div class="timeline-item phase-a">
+                        <div class="timeline-marker">A</div>
+                        <div class="timeline-content">
+                            <h3>フェーズA（0-30日）</h3>
+                            <h4>「安心」と「ひな型」を配る</h4>
+                            <ul>
+                                <li><i class="fas fa-shield-alt"></i> セキュア運用の交通整理</li>
+                                <li><i class="fas fa-file-alt"></i> Office連携テンプレ3本配布</li>
+                                <li><i class="fas fa-rocket"></i> 最初の成功体験パック</li>
+                            </ul>
+                            <div class="kpi-box">
+                                <strong>KPI:</strong> セキュリティ不安▲50%、非毎日層の月数回以上移行+10pt
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="timeline-item phase-b">
+                        <div class="timeline-marker">B</div>
+                        <div class="timeline-content">
+                            <h3>フェーズB（31-60日）</h3>
+                            <h4>「上級機能」に踏み込む</h4>
+                            <ul>
+                                <li><i class="fas fa-cog"></i> カスタムGPT/NotebookLMラボ</li>
+                                <li><i class="fas fa-search"></i> Deep Research/検索×要約の型</li>
+                                <li><i class="fas fa-automation"></i> Power Automate×Copilotミニ自動化</li>
+                            </ul>
+                            <div class="kpi-box">
+                                <strong>KPI:</strong> 上級機能利用率+15pt、検証時間課題▲30%
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="timeline-item phase-c">
+                        <div class="timeline-marker">C</div>
+                        <div class="timeline-content">
+                            <h3>フェーズC（61-90日）</h3>
+                            <h4>「仕組み化」と「見える化」</h4>
+                            <ul>
+                                <li><i class="fas fa-library"></i> AI活用ライブラリ構築</li>
+                                <li><i class="fas fa-users"></i> チャンピオン制度導入</li>
+                                <li><i class="fas fa-chart-line"></i> ROIダッシュボード構築</li>
+                            </ul>
+                            <div class="kpi-box">
+                                <strong>KPI:</strong> 満足度85%以上、時間削減週1h/人達成
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="success-metrics">
+                    <h3><i class="fas fa-trophy"></i> 成功指標</h3>
+                    <div class="metrics-grid">
+                        <div class="metric-item">
+                            <i class="fas fa-heart"></i>
+                            <div>
+                                <strong>満足度85%以上</strong>
+                                <p>現在74.6%から向上</p>
+                            </div>
+                        </div>
+                        <div class="metric-item">
+                            <i class="fas fa-clock"></i>
+                            <div>
+                                <strong>週1時間/人の時間創出</strong>
+                                <p>業務効率化の具体的成果</p>
+                            </div>
+                        </div>
+                        <div class="metric-item">
+                            <i class="fas fa-star"></i>
+                            <div>
+                                <strong>四半期50件の成功事例</strong>
+                                <p>「AIで勝った」事例の蓄積</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 経営メッセージセクション -->
+        <section id="executive-summary" class="section executive-section">
+            <div class="container">
+                <h2 class="section-title">
+                    <i class="fas fa-bullhorn"></i>
+                    経営メッセージ
+                </h2>
+                <div class="executive-content">
+                    <div class="key-message">
+                        <h3><i class="fas fa-lightbulb"></i> 「使えば満足・上級機能で飛躍」の好循環が確立</h3>
+                        <p>調査結果から、AIツールは既に組織に浸透しており、使うほど満足度が向上する正のスパイラルが確認されました。</p>
+                    </div>
+                    
+                    <div class="bottlenecks">
+                        <h3><i class="fas fa-exclamation-triangle"></i> 普及のボトルネック</h3>
+                        <div class="bottleneck-grid">
+                            <div class="bottleneck-item">
+                                <i class="fas fa-shield-alt"></i>
+                                <strong>セキュリティ不安</strong>
+                            </div>
+                            <div class="bottleneck-item">
+                                <i class="fas fa-link"></i>
+                                <strong>Office連携の困難</strong>
+                            </div>
+                        </div>
+                        <p>これらの課題解決が更なる普及の鍵となります。</p>
+                    </div>
+                    
+                    <div class="action-plan">
+                        <h3><i class="fas fa-rocket"></i> 推奨アクション</h3>
+                        <div class="action-timeline">
+                            <div class="action-phase">
+                                <strong>90日で基盤構築</strong>
+                                <p>安心の土台と型（テンプレ/事例/プロンプト）を配布</p>
+                            </div>
+                            <div class="action-phase">
+                                <strong>120日以降</strong>
+                                <p>自動化と専用アシスタントの横展開</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="decisions-needed">
+                        <h3><i class="fas fa-gavel"></i> 必要な意思決定</h3>
+                        <ul>
+                            <li>安全運用ガイドラインの承認</li>
+                            <li>リソース配分の決定</li>
+                            <li>評価制度への組み込み</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- フッター -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <p>&copy; 2024 シード・プランニング. All rights reserved.</p>
+                <p>AI利用実態アンケート分析結果レポート</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script src="js/script.js"></script>
+</body>
+</html>
