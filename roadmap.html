@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI活用実態調査：全社的スキル底上げロードマップ</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/roadmap.css">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chartjs-adapter-date-fns/dist/chartjs-adapter-date-fns.bundle.min.js"></script>
+</head>
+<body>
+    <!-- ヘッダー -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <h1 class="header-title">
+                    <i class="fas fa-chart-line"></i>
+                    AI活用実態調査：全社的スキル底上げロードマップ
+                </h1>
+                <p class="header-subtitle">個人のスキルから、組織の競争力へ</p>
+            </div>
+        </div>
+    </header>
+
+    <!-- ナビゲーション -->
+    <nav class="navigation">
+        <div class="container">
+            <ul class="nav-list">
+                <li><a href="index.html" class="nav-link"><i class="fas fa-home"></i> メイン分析</a></li>
+                <li><a href="#current-status" class="nav-link"><i class="fas fa-layer-group"></i> 現状分析</a></li>
+                <li><a href="#barriers" class="nav-link"><i class="fas fa-shield-alt"></i> 課題・障壁</a></li>
+                <li><a href="#strategy" class="nav-link"><i class="fas fa-chess"></i> 3つの戦略</a></li>
+                <li><a href="#implementation" class="nav-link"><i class="fas fa-tasks"></i> 実装プラン</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- メインコンテンツ -->
+    <main class="main">
+        <!-- 現状分析セクション -->
+        <section id="current-status" class="section">
+            <div class="container">
+                <h2 class="section-title">
+                    <i class="fas fa-layer-group"></i>
+                    3つに分かれるAI活用レベル
+                </h2>
+                
+                <div class="intro-text">
+                    <p>アンケート結果から、社員のAI活用状況は<strong>3つの層</strong>に明確に分かれています。</p>
+                </div>
+                
+                <div class="skill-levels">
+                    <div class="level-card advanced">
+                        <div class="level-header">
+                            <div class="level-icon">
+                                <i class="fas fa-rocket"></i>
+                            </div>
+                            <div class="level-info">
+                                <h3>先進活用層</h3>
+                                <p class="percentage">約20%</p>
+                            </div>
+                        </div>
+                        <div class="level-content">
+                            <div class="characteristics">
+                                <h4><i class="fas fa-star"></i> 特徴</h4>
+                                <p>毎日利用。高度な機能（カスタムGPT等）を駆使し、業務プロセスそのものを変革。</p>
+                            </div>
+                            <div class="challenges">
+                                <h4><i class="fas fa-exclamation-triangle"></i> 課題</h4>
+                                <p>優れたノウハウが属人化し、組織全体に共有されていない。</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="level-card practical">
+                        <div class="level-header">
+                            <div class="level-icon">
+                                <i class="fas fa-cogs"></i>
+                            </div>
+                            <div class="level-info">
+                                <h3>実務活用層</h3>
+                                <p class="percentage">約60%</p>
+                            </div>
+                        </div>
+                        <div class="level-content">
+                            <div class="characteristics">
+                                <h4><i class="fas fa-star"></i> 特徴</h4>
+                                <p>週に数回利用。情報収集や文章作成など、日常業務の効率化に活用し効果を実感。</p>
+                            </div>
+                            <div class="challenges">
+                                <h4><i class="fas fa-exclamation-triangle"></i> 課題</h4>
+                                <p>指示出しスキル（プロンプト）の壁に直面。期待通りの結果を得られず、試行錯誤している。</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="level-card exploring">
+                        <div class="level-header">
+                            <div class="level-icon">
+                                <i class="fas fa-search"></i>
+                            </div>
+                            <div class="level-info">
+                                <h3>活用模索層</h3>
+                                <p class="percentage">約20%</p>
+                            </div>
+                        </div>
+                        <div class="level-content">
+                            <div class="characteristics">
+                                <h4><i class="fas fa-star"></i> 特徴</h4>
+                                <p>ほぼ未利用。関心はあるが、自分の業務への活かし方が分からず、第一歩で停滞。</p>
+                            </div>
+                            <div class="challenges">
+                                <h4><i class="fas fa-exclamation-triangle"></i> 課題</h4>
+                                <p>身近で具体的な成功事例や、安心して試せる学習機会を求めている。</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="distribution-chart">
+                    <h3><i class="fas fa-chart-pie"></i> AI活用レベル分布</h3>
+                    <div class="chart-container">
+                        <canvas id="skillLevelChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 障壁セクション -->
+        <section id="barriers" class="section barriers-section">
+            <div class="container">
+                <h2 class="section-title">
+                    <i class="fas fa-shield-alt"></i>
+                    全社的な二大障壁
+                </h2>
+                
+                <div class="intro-text">
+                    <p>全社員に共通して、AI活用のポテンシャルを阻害している<strong>2つの大きな壁</strong>が存在します。</p>
+                </div>
+                
+                <div class="barriers-grid">
+                    <div class="barrier-card security">
+                        <div class="barrier-header">
+                            <div class="barrier-number">障壁 1</div>
+                            <div class="barrier-icon">
+                                <i class="fas fa-shield-alt"></i>
+                            </div>
+                            <h3>セキュリティへの根強い不安</h3>
+                        </div>
+                        <div class="barrier-content">
+                            <ul class="barrier-points">
+                                <li><i class="fas fa-exclamation-circle"></i> 業務データをどこまで入力してよいか不明</li>
+                                <li><i class="fas fa-exclamation-circle"></i> 著作権・情報漏洩リスクを懸念</li>
+                                <li><i class="fas fa-exclamation-circle"></i> 明確な社内ルールの欠如が不安を助長</li>
+                            </ul>
+                        </div>
+                        <div class="impact-meter">
+                            <div class="meter-label">影響度</div>
+                            <div class="meter-bar">
+                                <div class="meter-fill security-fill" style="width: 85%"></div>
+                            </div>
+                            <div class="meter-value">85%</div>
+                        </div>
+                    </div>
+                    
+                    <div class="barrier-card knowledge">
+                        <div class="barrier-header">
+                            <div class="barrier-number">障壁 2</div>
+                            <div class="barrier-icon">
+                                <i class="fas fa-question-circle"></i>
+                            </div>
+                            <h3>実践的ノウハウの渇望</h3>
+                        </div>
+                        <div class="barrier-content">
+                            <ul class="barrier-points">
+                                <li><i class="fas fa-exclamation-circle"></i> 効果的な指示（プロンプト）が書けない</li>
+                                <li><i class="fas fa-exclamation-circle"></i> 自分の業務に直結する活用事例が知りたい</li>
+                                <li><i class="fas fa-exclamation-circle"></i> 先進層の知見が共有されず、手探り状態</li>
+                            </ul>
+                        </div>
+                        <div class="impact-meter">
+                            <div class="meter-label">影響度</div>
+                            <div class="meter-bar">
+                                <div class="meter-fill knowledge-fill" style="width: 78%"></div>
+                            </div>
+                            <div class="meter-value">78%</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="barrier-analysis">
+                    <h3><i class="fas fa-chart-bar"></i> 障壁による影響分析</h3>
+                    <div class="chart-container">
+                        <canvas id="barrierImpactChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 戦略セクション -->
+        <section id="strategy" class="section strategy-section">
+            <div class="container">
+                <h2 class="section-title">
+                    <i class="fas fa-chess"></i>
+                    AI導入会議が主導する3つの柱
+                </h2>
+                
+                <div class="intro-text">
+                    <p>これらの課題を解決し、AI活用を<strong>組織能力</strong>へと転換するため、以下の3つの戦略を推進します。</p>
+                </div>
+                
+                <div class="strategy-pillars">
+                    <div class="pillar governance">
+                        <div class="pillar-header">
+                            <div class="pillar-icon">
+                                <i class="fas fa-balance-scale"></i>
+                            </div>
+                            <div class="pillar-title">
+                                <span class="pillar-number">戦略1</span>
+                                <h3>【守り】ガバナンスの確立</h3>
+                            </div>
+                        </div>
+                        <div class="pillar-content">
+                            <div class="objective">
+                                <h4><i class="fas fa-bullseye"></i> 目的</h4>
+                                <p>不安を払拭し、社員が安心してAIを活用できる土台を構築する。</p>
+                            </div>
+                            <div class="actions">
+                                <h4><i class="fas fa-tasks"></i> アクションプラン</h4>
+                                <ul class="action-list">
+                                    <li class="action-item">
+                                        <i class="fas fa-check-circle"></i>
+                                        <span>情報取扱ガイドラインの制定・徹底</span>
+                                    </li>
+                                    <li class="action-item">
+                                        <i class="fas fa-check-circle"></i>
+                                        <span>法人契約ツールの安全性周知</span>
+                                    </li>
+                                    <li class="action-item">
+                                        <i class="fas fa-check-circle"></i>
+                                        <span>定期的なAI倫理・セキュリティ研修の実施</span>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="pillar knowledge">
+                        <div class="pillar-header">
+                            <div class="pillar-icon">
+                                <i class="fas fa-globe"></i>
+                            </div>
+                            <div class="pillar-title">
+                                <span class="pillar-number">戦略2</span>
+                                <h3>【攻め】ナレッジの共有と循環</h3>
+                            </div>
+                        </div>
+                        <div class="pillar-content">
+                            <div class="objective">
+                                <h4><i class="fas fa-bullseye"></i> 目的</h4>
+                                <p>属人化したノウハウを組織の資産に変え、全社のスキルレベルを底上げする。</p>
+                            </div>
+                            <div class="actions">
+                                <h4><i class="fas fa-tasks"></i> アクションプラン</h4>
+                                <ul class="action-list">
+                                    <li class="action-item">
+                                        <i class="fas fa-book"></i>
+                                        <span>社内ポータルに「ナレッジハブ」を構築 (プロンプト集、活用事例など)</span>
+                                    </li>
+                                    <li class="action-item">
+                                        <i class="fas fa-comments"></i>
+                                        <span>Teamsに相談・情報交換コミュニティを設置</span>
+                                    </li>
+                                    <li class="action-item">
+                                        <i class="fas fa-trophy"></i>
+                                        <span>成功事例共有会を定期開催</span>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="pillar growth">
+                        <div class="pillar-header">
+                            <div class="pillar-icon">
+                                <i class="fas fa-seedling"></i>
+                            </div>
+                            <div class="pillar-title">
+                                <span class="pillar-number">戦略3</span>
+                                <h3>【未来】段階的な人材育成</h3>
+                            </div>
+                        </div>
+                        <div class="pillar-content">
+                            <div class="objective">
+                                <h4><i class="fas fa-bullseye"></i> 目的</h4>
+                                <p>全社員が自身のレベルに応じて着実にステップアップできる学習機会を提供する。</p>
+                            </div>
+                            <div class="actions">
+                                <h4><i class="fas fa-tasks"></i> アクションプラン</h4>
+                                <ul class="action-list">
+                                    <li class="action-item beginner">
+                                        <i class="fas fa-play-circle"></i>
+                                        <span><strong>初心者向け:</strong> 体験型ハンズオン研修 (参加必須)</span>
+                                    </li>
+                                    <li class="action-item intermediate">
+                                        <i class="fas fa-briefcase"></i>
+                                        <span><strong>中級者向け:</strong> コア業務特化型セッション (提案書作成、データ分析など)</span>
+                                    </li>
+                                    <li class="action-item advanced">
+                                        <i class="fas fa-rocket"></i>
+                                        <span><strong>先進層向け:</strong> 高度な挑戦への技術・予算支援</span>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="strategy-flow">
+                    <h3><i class="fas fa-project-diagram"></i> 戦略実行フロー</h3>
+                    <div class="flow-diagram">
+                        <div class="flow-step">
+                            <div class="step-number">1</div>
+                            <div class="step-content">
+                                <h4>ガバナンス確立</h4>
+                                <p>安心・安全な基盤構築</p>
+                            </div>
+                        </div>
+                        <div class="flow-arrow">
+                            <i class="fas fa-arrow-right"></i>
+                        </div>
+                        <div class="flow-step">
+                            <div class="step-number">2</div>
+                            <div class="step-content">
+                                <h4>ナレッジ共有</h4>
+                                <p>知見の組織資産化</p>
+                            </div>
+                        </div>
+                        <div class="flow-arrow">
+                            <i class="fas fa-arrow-right"></i>
+                        </div>
+                        <div class="flow-step">
+                            <div class="step-number">3</div>
+                            <div class="step-content">
+                                <h4>人材育成</h4>
+                                <p>全社スキル底上げ</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 実装プランセクション -->
+        <section id="implementation" class="section implementation-section">
+            <div class="container">
+                <h2 class="section-title">
+                    <i class="fas fa-tasks"></i>
+                    段階別実装プラン
+                </h2>
+                
+                <div class="implementation-timeline">
+                    <div class="timeline-phase phase-1">
+                        <div class="phase-marker">
+                            <div class="phase-number">Phase 1</div>
+                            <div class="phase-duration">0-30日</div>
+                        </div>
+                        <div class="phase-content">
+                            <h3>基盤構築期</h3>
+                            <div class="phase-objectives">
+                                <h4>重点目標</h4>
+                                <ul>
+                                    <li>セキュリティガイドライン策定</li>
+                                    <li>法人契約ツール導入</li>
+                                    <li>基礎研修プログラム開発</li>
+                                </ul>
+                            </div>
+                            <div class="phase-metrics">
+                                <h4>成功指標</h4>
+                                <div class="metric">
+                                    <span class="metric-label">セキュリティ不安解消率</span>
+                                    <span class="metric-target">70%</span>
+                                </div>
+                                <div class="metric">
+                                    <span class="metric-label">ガイドライン認知率</span>
+                                    <span class="metric-target">100%</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="timeline-phase phase-2">
+                        <div class="phase-marker">
+                            <div class="phase-number">Phase 2</div>
+                            <div class="phase-duration">30-90日</div>
+                        </div>
+                        <div class="phase-content">
+                            <h3>展開・浸透期</h3>
+                            <div class="phase-objectives">
+                                <h4>重点目標</h4>
+                                <ul>
+                                    <li>ナレッジハブ構築・運用開始</li>
+                                    <li>レベル別研修の本格展開</li>
+                                    <li>成功事例の蓄積・共有</li>
+                                </ul>
+                            </div>
+                            <div class="phase-metrics">
+                                <h4>成功指標</h4>
+                                <div class="metric">
+                                    <span class="metric-label">実務活用層の拡大</span>
+                                    <span class="metric-target">80%</span>
+                                </div>
+                                <div class="metric">
+                                    <span class="metric-label">ナレッジハブ活用率</span>
+                                    <span class="metric-target">60%</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="timeline-phase phase-3">
+                        <div class="phase-marker">
+                            <div class="phase-number">Phase 3</div>
+                            <div class="phase-duration">90-180日</div>
+                        </div>
+                        <div class="phase-content">
+                            <h3>高度化・最適化期</h3>
+                            <div class="phase-objectives">
+                                <h4>重点目標</h4>
+                                <ul>
+                                    <li>先進活用層の育成・拡大</li>
+                                    <li>業務プロセス革新の推進</li>
+                                    <li>ROI最大化への取り組み</li>
+                                </ul>
+                            </div>
+                            <div class="phase-metrics">
+                                <h4>成功指標</h4>
+                                <div class="metric">
+                                    <span class="metric-label">先進活用層の拡大</span>
+                                    <span class="metric-target">35%</span>
+                                </div>
+                                <div class="metric">
+                                    <span class="metric-label">業務効率向上</span>
+                                    <span class="metric-target">25%</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="roi-projection">
+                    <h3><i class="fas fa-chart-line"></i> ROI予測とインパクト</h3>
+                    <div class="roi-grid">
+                        <div class="roi-card">
+                            <div class="roi-icon">
+                                <i class="fas fa-clock"></i>
+                            </div>
+                            <div class="roi-content">
+                                <h4>時間創出効果</h4>
+                                <div class="roi-value">週2.5時間/人</div>
+                                <p>AI活用による業務効率化</p>
+                            </div>
+                        </div>
+                        <div class="roi-card">
+                            <div class="roi-icon">
+                                <i class="fas fa-yen-sign"></i>
+                            </div>
+                            <div class="roi-content">
+                                <h4>コスト削減効果</h4>
+                                <div class="roi-value">年間15%</div>
+                                <p>作業時間短縮による人件費効率化</p>
+                            </div>
+                        </div>
+                        <div class="roi-card">
+                            <div class="roi-icon">
+                                <i class="fas fa-lightbulb"></i>
+                            </div>
+                            <div class="roi-content">
+                                <h4>イノベーション創出</h4>
+                                <div class="roi-value">月10件</div>
+                                <p>AI活用による新たな改善提案</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="success-factors">
+                    <h3><i class="fas fa-key"></i> 成功の鍵となる要因</h3>
+                    <div class="factors-grid">
+                        <div class="factor-item">
+                            <div class="factor-icon leadership">
+                                <i class="fas fa-crown"></i>
+                            </div>
+                            <div class="factor-content">
+                                <h4>経営層のコミット</h4>
+                                <p>トップダウンでの明確な方針提示と継続的な支援</p>
+                            </div>
+                        </div>
+                        <div class="factor-item">
+                            <div class="factor-icon culture">
+                                <i class="fas fa-users"></i>
+                            </div>
+                            <div class="factor-content">
+                                <h4>学習文化の醸成</h4>
+                                <p>失敗を恐れず挑戦する組織風土の構築</p>
+                            </div>
+                        </div>
+                        <div class="factor-item">
+                            <div class="factor-icon measurement">
+                                <i class="fas fa-chart-bar"></i>
+                            </div>
+                            <div class="factor-content">
+                                <h4>継続的な測定・改善</h4>
+                                <p>定量的な効果測定と施策の最適化</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 行動呼びかけセクション -->
+        <section id="call-to-action" class="section cta-section">
+            <div class="container">
+                <div class="cta-content">
+                    <h2><i class="fas fa-rocket"></i> 今すぐ行動を開始しましょう</h2>
+                    <p>AI活用の組織能力化は、<strong>競争優位性確保</strong>の重要な要素です。</p>
+                    <p>早期の取り組み開始が、将来の大きな差につながります。</p>
+                    
+                    <div class="next-steps">
+                        <h3>次のステップ</h3>
+                        <div class="steps-grid">
+                            <div class="step-card">
+                                <div class="step-number">1</div>
+                                <h4>経営会議での方針決定</h4>
+                                <p>AI活用推進の正式承認</p>
+                            </div>
+                            <div class="step-card">
+                                <div class="step-number">2</div>
+                                <h4>推進チームの組成</h4>
+                                <p>専任担当者とチャンピオンの任命</p>
+                            </div>
+                            <div class="step-card">
+                                <div class="step-number">3</div>
+                                <h4>Phase 1の着手</h4>
+                                <p>ガイドライン策定と基礎研修開始</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- フッター -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <p>&copy; 2024 シード・プランニング. All rights reserved.</p>
+                <p>AI活用実態調査：全社的スキル底上げロードマップ</p>
+                <div class="footer-links">
+                    <a href="index.html"><i class="fas fa-arrow-left"></i> メイン分析に戻る</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script src="js/script.js"></script>
+    <script src="js/roadmap.js"></script>
+</body>
+</html>

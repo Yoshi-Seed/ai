@@ -1,0 +1,971 @@
+/* ロードマップページ専用スタイル */
+
+/* イントロテキスト */
+.intro-text {
+    text-align: center;
+    margin-bottom: 3rem;
+    padding: 2rem;
+    background: linear-gradient(135deg, rgba(102, 126, 234, 0.1) 0%, rgba(118, 75, 162, 0.1) 100%);
+    border-radius: 15px;
+    border-left: 5px solid #667eea;
+}
+
+.intro-text p {
+    font-size: 1.2rem;
+    line-height: 1.8;
+    color: #2c3e50;
+    margin: 0;
+}
+
+/* スキルレベルカード */
+.skill-levels {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: 2rem;
+    margin-bottom: 3rem;
+}
+
+.level-card {
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    border-top: 5px solid;
+}
+
+.level-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+}
+
+.level-card.advanced {
+    border-top-color: #667eea;
+}
+
+.level-card.practical {
+    border-top-color: #27ae60;
+}
+
+.level-card.exploring {
+    border-top-color: #f39c12;
+}
+
+.level-header {
+    padding: 2rem 2rem 1rem 2rem;
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+}
+
+.level-icon {
+    padding: 1rem;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.advanced .level-icon {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+}
+
+.practical .level-icon {
+    background: linear-gradient(135deg, #27ae60 0%, #2ecc71 100%);
+    color: white;
+}
+
+.exploring .level-icon {
+    background: linear-gradient(135deg, #f39c12 0%, #e67e22 100%);
+    color: white;
+}
+
+.level-icon i {
+    font-size: 1.8rem;
+}
+
+.level-info h3 {
+    color: #2c3e50;
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+}
+
+.percentage {
+    font-size: 1.2rem;
+    font-weight: 600;
+    padding: 0.3rem 0.8rem;
+    border-radius: 20px;
+    color: white;
+    display: inline-block;
+}
+
+.advanced .percentage {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+.practical .percentage {
+    background: linear-gradient(135deg, #27ae60 0%, #2ecc71 100%);
+}
+
+.exploring .percentage {
+    background: linear-gradient(135deg, #f39c12 0%, #e67e22 100%);
+}
+
+.level-content {
+    padding: 0 2rem 2rem 2rem;
+}
+
+.characteristics, .challenges {
+    margin-bottom: 1.5rem;
+}
+
+.characteristics h4, .challenges h4 {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: #2c3e50;
+    font-size: 1.1rem;
+    margin-bottom: 0.8rem;
+}
+
+.characteristics i {
+    color: #f39c12;
+}
+
+.challenges i {
+    color: #e74c3c;
+}
+
+/* 分布チャート */
+.distribution-chart {
+    background: white;
+    padding: 2rem;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    margin-top: 3rem;
+}
+
+.distribution-chart h3 {
+    text-align: center;
+    color: #2c3e50;
+    margin-bottom: 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+}
+
+/* 障壁セクション */
+.barriers-section {
+    background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+    color: white;
+}
+
+.barriers-section .section-title {
+    color: white;
+}
+
+.barriers-section .intro-text {
+    background: rgba(255, 255, 255, 0.1);
+    border-left-color: rgba(255, 255, 255, 0.3);
+    backdrop-filter: blur(10px);
+}
+
+.barriers-section .intro-text p {
+    color: white;
+}
+
+.barriers-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(450px, 1fr));
+    gap: 2rem;
+    margin-bottom: 3rem;
+}
+
+.barrier-card {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 15px;
+    backdrop-filter: blur(10px);
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    overflow: hidden;
+    transition: transform 0.3s ease;
+}
+
+.barrier-card:hover {
+    transform: translateY(-5px);
+}
+
+.barrier-card.security {
+    border-top: 5px solid #e74c3c;
+}
+
+.barrier-card.knowledge {
+    border-top: 5px solid #3498db;
+}
+
+.barrier-header {
+    padding: 2rem 2rem 1rem 2rem;
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+}
+
+.barrier-number {
+    background: rgba(255, 255, 255, 0.2);
+    padding: 0.5rem 1rem;
+    border-radius: 20px;
+    font-weight: 700;
+    font-size: 0.9rem;
+}
+
+.barrier-icon {
+    padding: 1rem;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.2);
+}
+
+.barrier-icon i {
+    font-size: 1.5rem;
+}
+
+.barrier-header h3 {
+    color: white;
+    font-size: 1.4rem;
+    font-weight: 600;
+}
+
+.barrier-content {
+    padding: 0 2rem;
+}
+
+.barrier-points {
+    list-style: none;
+    margin-bottom: 1.5rem;
+}
+
+.barrier-points li {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    padding: 0.8rem 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.barrier-points li:last-child {
+    border-bottom: none;
+}
+
+.barrier-points i {
+    color: #e74c3c;
+    margin-top: 0.2rem;
+}
+
+.impact-meter {
+    padding: 1rem 2rem 2rem 2rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.meter-label {
+    font-weight: 600;
+    font-size: 0.9rem;
+    min-width: 60px;
+}
+
+.meter-bar {
+    flex: 1;
+    height: 8px;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.meter-fill {
+    height: 100%;
+    border-radius: 4px;
+    transition: width 2s ease;
+}
+
+.security-fill {
+    background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%);
+}
+
+.knowledge-fill {
+    background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);
+}
+
+.meter-value {
+    font-weight: 700;
+    min-width: 40px;
+    text-align: right;
+}
+
+.barrier-analysis {
+    background: rgba(255, 255, 255, 0.1);
+    padding: 2rem;
+    border-radius: 15px;
+    backdrop-filter: blur(10px);
+}
+
+.barrier-analysis h3 {
+    text-align: center;
+    color: white;
+    margin-bottom: 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+}
+
+/* 戦略セクション */
+.strategy-pillars {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+    gap: 2rem;
+    margin-bottom: 4rem;
+}
+
+.pillar {
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+    transition: transform 0.3s ease;
+    border-top: 5px solid;
+}
+
+.pillar:hover {
+    transform: translateY(-5px);
+}
+
+.pillar.governance {
+    border-top-color: #e74c3c;
+}
+
+.pillar.knowledge {
+    border-top-color: #3498db;
+}
+
+.pillar.growth {
+    border-top-color: #27ae60;
+}
+
+.pillar-header {
+    padding: 2rem 2rem 1rem 2rem;
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+}
+
+.pillar-icon {
+    padding: 1rem;
+    border-radius: 50%;
+}
+
+.governance .pillar-icon {
+    background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%);
+    color: white;
+}
+
+.knowledge .pillar-icon {
+    background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);
+    color: white;
+}
+
+.growth .pillar-icon {
+    background: linear-gradient(135deg, #27ae60 0%, #2ecc71 100%);
+    color: white;
+}
+
+.pillar-icon i {
+    font-size: 1.5rem;
+}
+
+.pillar-number {
+    background: rgba(102, 126, 234, 0.1);
+    color: #667eea;
+    padding: 0.3rem 0.8rem;
+    border-radius: 15px;
+    font-weight: 600;
+    font-size: 0.9rem;
+    margin-bottom: 0.5rem;
+    display: inline-block;
+}
+
+.pillar-title h3 {
+    color: #2c3e50;
+    font-size: 1.3rem;
+    font-weight: 600;
+}
+
+.pillar-content {
+    padding: 0 2rem 2rem 2rem;
+}
+
+.objective, .actions {
+    margin-bottom: 2rem;
+}
+
+.objective h4, .actions h4 {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: #2c3e50;
+    font-size: 1.1rem;
+    margin-bottom: 1rem;
+}
+
+.objective i {
+    color: #667eea;
+}
+
+.actions i {
+    color: #27ae60;
+}
+
+.action-list {
+    list-style: none;
+}
+
+.action-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    padding: 0.8rem 0;
+    border-bottom: 1px solid #ecf0f1;
+}
+
+.action-item:last-child {
+    border-bottom: none;
+}
+
+.action-item i {
+    color: #27ae60;
+    margin-top: 0.2rem;
+}
+
+.action-item.beginner i {
+    color: #f39c12;
+}
+
+.action-item.intermediate i {
+    color: #3498db;
+}
+
+.action-item.advanced i {
+    color: #e74c3c;
+}
+
+/* 戦略フロー */
+.strategy-flow {
+    background: white;
+    padding: 2rem;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+}
+
+.strategy-flow h3 {
+    text-align: center;
+    color: #2c3e50;
+    margin-bottom: 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+}
+
+.flow-diagram {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 2rem;
+    flex-wrap: wrap;
+}
+
+.flow-step {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    min-width: 200px;
+}
+
+.step-number {
+    width: 60px;
+    height: 60px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+    box-shadow: 0 5px 15px rgba(102, 126, 234, 0.3);
+}
+
+.step-content h4 {
+    color: #2c3e50;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+}
+
+.step-content p {
+    color: #7f8c8d;
+    font-size: 0.9rem;
+}
+
+.flow-arrow {
+    color: #667eea;
+    font-size: 2rem;
+}
+
+/* 実装プランセクション */
+.implementation-section {
+    background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+}
+
+.implementation-timeline {
+    margin-bottom: 4rem;
+}
+
+.timeline-phase {
+    display: flex;
+    gap: 2rem;
+    margin-bottom: 3rem;
+    align-items: flex-start;
+}
+
+.phase-marker {
+    min-width: 150px;
+    text-align: center;
+}
+
+.phase-number {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 1rem;
+    border-radius: 50%;
+    width: 80px;
+    height: 80px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 1.2rem;
+    margin: 0 auto 0.5rem auto;
+    box-shadow: 0 5px 15px rgba(102, 126, 234, 0.3);
+}
+
+.phase-duration {
+    background: rgba(102, 126, 234, 0.1);
+    color: #667eea;
+    padding: 0.5rem 1rem;
+    border-radius: 20px;
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+
+.phase-content {
+    flex: 1;
+    background: white;
+    padding: 2rem;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    border-left: 5px solid #667eea;
+}
+
+.phase-1 .phase-content {
+    border-left-color: #e74c3c;
+}
+
+.phase-2 .phase-content {
+    border-left-color: #f39c12;
+}
+
+.phase-3 .phase-content {
+    border-left-color: #27ae60;
+}
+
+.phase-content h3 {
+    color: #2c3e50;
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-bottom: 2rem;
+}
+
+.phase-objectives, .phase-metrics {
+    margin-bottom: 2rem;
+}
+
+.phase-objectives h4, .phase-metrics h4 {
+    color: #2c3e50;
+    font-weight: 600;
+    margin-bottom: 1rem;
+}
+
+.phase-objectives ul {
+    list-style: none;
+}
+
+.phase-objectives li {
+    padding: 0.5rem 0;
+    position: relative;
+    padding-left: 1.5rem;
+}
+
+.phase-objectives li::before {
+    content: '•';
+    color: #667eea;
+    font-weight: bold;
+    position: absolute;
+    left: 0;
+}
+
+.metric {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.8rem;
+    background: rgba(102, 126, 234, 0.1);
+    border-radius: 8px;
+    margin-bottom: 0.5rem;
+}
+
+.metric-label {
+    font-weight: 500;
+}
+
+.metric-target {
+    color: #667eea;
+    font-weight: 700;
+    font-size: 1.1rem;
+}
+
+/* ROI予測 */
+.roi-projection {
+    background: white;
+    padding: 2rem;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    margin-bottom: 3rem;
+}
+
+.roi-projection h3 {
+    text-align: center;
+    color: #2c3e50;
+    margin-bottom: 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+}
+
+.roi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2rem;
+}
+
+.roi-card {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    padding: 2rem;
+    background: linear-gradient(135deg, rgba(102, 126, 234, 0.05) 0%, rgba(118, 75, 162, 0.05) 100%);
+    border-radius: 10px;
+    border-left: 4px solid #667eea;
+    transition: transform 0.3s ease;
+}
+
+.roi-card:hover {
+    transform: translateY(-3px);
+}
+
+.roi-icon {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 1rem;
+    border-radius: 50%;
+    font-size: 1.5rem;
+}
+
+.roi-content h4 {
+    color: #2c3e50;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+}
+
+.roi-value {
+    color: #667eea;
+    font-size: 1.8rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+}
+
+.roi-content p {
+    color: #7f8c8d;
+    font-size: 0.9rem;
+}
+
+/* 成功要因 */
+.success-factors {
+    background: white;
+    padding: 2rem;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+}
+
+.success-factors h3 {
+    text-align: center;
+    color: #2c3e50;
+    margin-bottom: 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+}
+
+.factors-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+}
+
+.factor-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 1.5rem;
+    padding: 1.5rem;
+    border-radius: 10px;
+    border: 2px solid #ecf0f1;
+    transition: border-color 0.3s ease, transform 0.3s ease;
+}
+
+.factor-item:hover {
+    border-color: #667eea;
+    transform: translateY(-2px);
+}
+
+.factor-icon {
+    padding: 1rem;
+    border-radius: 50%;
+    font-size: 1.5rem;
+}
+
+.factor-icon.leadership {
+    background: linear-gradient(135deg, #f39c12 0%, #e67e22 100%);
+    color: white;
+}
+
+.factor-icon.culture {
+    background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);
+    color: white;
+}
+
+.factor-icon.measurement {
+    background: linear-gradient(135deg, #27ae60 0%, #2ecc71 100%);
+    color: white;
+}
+
+.factor-content h4 {
+    color: #2c3e50;
+    font-weight: 600;
+    margin-bottom: 0.8rem;
+}
+
+.factor-content p {
+    color: #7f8c8d;
+    line-height: 1.6;
+}
+
+/* CTA セクション */
+.cta-section {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    text-align: center;
+}
+
+.cta-content h2 {
+    font-size: 2.2rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+}
+
+.cta-content p {
+    font-size: 1.2rem;
+    line-height: 1.8;
+    margin-bottom: 1rem;
+}
+
+.next-steps {
+    background: rgba(255, 255, 255, 0.1);
+    padding: 2rem;
+    border-radius: 15px;
+    backdrop-filter: blur(10px);
+    margin-top: 2rem;
+}
+
+.next-steps h3 {
+    color: white;
+    font-size: 1.5rem;
+    font-weight: 600;
+    margin-bottom: 2rem;
+}
+
+.steps-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2rem;
+}
+
+.step-card {
+    background: rgba(255, 255, 255, 0.1);
+    padding: 2rem;
+    border-radius: 10px;
+    backdrop-filter: blur(5px);
+    text-align: center;
+    transition: transform 0.3s ease;
+}
+
+.step-card:hover {
+    transform: translateY(-5px);
+}
+
+.step-card .step-number {
+    width: 50px;
+    height: 50px;
+    background: white;
+    color: #667eea;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.3rem;
+    font-weight: 700;
+    margin: 0 auto 1rem auto;
+}
+
+.step-card h4 {
+    color: white;
+    font-weight: 600;
+    margin-bottom: 0.8rem;
+}
+
+.step-card p {
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 0.9rem;
+}
+
+/* フッターリンク */
+.footer-links {
+    margin-top: 1rem;
+}
+
+.footer-links a {
+    color: #667eea;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.8rem 1.5rem;
+    border: 2px solid #667eea;
+    border-radius: 25px;
+    transition: all 0.3s ease;
+}
+
+.footer-links a:hover {
+    background: #667eea;
+    color: white;
+    transform: translateY(-2px);
+}
+
+/* レスポンシブデザイン */
+@media (max-width: 768px) {
+    .skill-levels {
+        grid-template-columns: 1fr;
+    }
+    
+    .barriers-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .strategy-pillars {
+        grid-template-columns: 1fr;
+    }
+    
+    .timeline-phase {
+        flex-direction: column;
+        text-align: center;
+    }
+    
+    .phase-marker {
+        min-width: auto;
+    }
+    
+    .flow-diagram {
+        flex-direction: column;
+        gap: 1rem;
+    }
+    
+    .flow-arrow {
+        transform: rotate(90deg);
+    }
+    
+    .roi-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .factors-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .steps-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 480px) {
+    .level-header {
+        flex-direction: column;
+        text-align: center;
+    }
+    
+    .barrier-header {
+        flex-direction: column;
+        text-align: center;
+        gap: 1rem;
+    }
+    
+    .pillar-header {
+        flex-direction: column;
+        text-align: center;
+    }
+    
+    .roi-card {
+        flex-direction: column;
+        text-align: center;
+    }
+    
+    .factor-item {
+        flex-direction: column;
+        text-align: center;
+    }
+    
+    .impact-meter {
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+    
+    .meter-bar {
+        width: 100%;
+    }
+}
