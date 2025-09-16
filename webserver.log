@@ -4,3 +4,14 @@ Server running at http://0.0.0.0:8000/
 16/Sep/2025 00:38:40 - "GET /js/script.js HTTP/1.1" 200 -
 16/Sep/2025 00:38:41 - code 404, message File not found
 16/Sep/2025 00:38:41 - "GET /favicon.ico HTTP/1.1" 404 -
+16/Sep/2025 01:06:36 - "GET /roadmap.html HTTP/1.1" 200 -
+16/Sep/2025 01:06:36 - "GET /css/roadmap.css HTTP/1.1" 200 -
+16/Sep/2025 01:06:36 - "GET /css/style.css HTTP/1.1" 200 -
+16/Sep/2025 01:06:36 - "GET /js/script.js HTTP/1.1" 200 -
+16/Sep/2025 01:06:36 - "GET /js/roadmap.js HTTP/1.1" 200 -
+16/Sep/2025 01:09:17 - "GET / HTTP/1.1" 200 -
+16/Sep/2025 01:09:17 - "GET /js/script.js HTTP/1.1" 200 -
+16/Sep/2025 01:09:17 - "GET /css/style.css HTTP/1.1" 200 -
+16/Sep/2025 01:11:33 - "GET /index.html HTTP/1.1" 200 -
+16/Sep/2025 01:11:33 - "GET /css/style.css HTTP/1.1" 200 -
+16/Sep/2025 01:11:33 - "GET /js/script.js HTTP/1.1" 200 -
